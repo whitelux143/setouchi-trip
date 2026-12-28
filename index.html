@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f4c5c">
+  <meta name="robots" content="noindex">
+  <title>瀬戸内ドライブ旅のしおり</title>
+  <meta property="og:title" content="瀬戸内ドライブ旅のしおり">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!--BODY-->
+<!-- 画面の中身は app.js が data.js から作ります。画面を足すときは section と下のボタンを1組追加 -->
+<div class="offline" id="offline" hidden>電波がありません。旅程は見られますが、地図と営業情報は使えません。</div>
+<main>
+  <section class="panel" id="tab-home"></section>
+  <section class="panel" id="tab-plan" hidden></section>
+  <section class="panel" id="tab-spots" hidden></section>
+  <section class="panel" id="tab-stay" hidden></section>
+  <section class="panel" id="tab-check" hidden></section>
+</main>
+
+<nav class="tabbar" aria-label="画面の切り替え">
+  <button data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>ホーム</button>
+  <button data-tab="plan"><svg viewBox="0 0 24 24"><path d="M6 5v14M6 6h.01M6 12h.01M6 18h.01M11 6h8M11 12h8M11 18h8"/></svg>旅程</button>
+  <button data-tab="spots"><svg viewBox="0 0 24 24"><path d="M12 21c-4-5-6-8-6-11a6 6 0 0112 0c0 3-2 6-6 11z"/><circle cx="12" cy="10" r="2"/></svg>地図</button>
+  <button data-tab="stay"><svg viewBox="0 0 24 24"><path d="M3 19V6M3 16h18v3M21 16v-3a3 3 0 00-3-3h-8v6"/><circle cx="6.500" cy="11.500" r="1.500"/></svg>宿泊</button>
+  <button data-tab="check"><svg viewBox="0 0 24 24"><path d="M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 17h7"/></svg>確認</button>
+</nav>
+
+<dialog id="resetDialog">
+  <h2>チェックをすべて外しますか？</h2>
+  <p>確認事項、車の準備、持ち物のチェックが消えます。元に戻せません。</p>
+  <div class="btns"><button class="btn" id="resetNo">やめる</button><button class="btn danger" id="resetYes">すべて外す</button></div>
+</dialog>
+<!--/BODY-->
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

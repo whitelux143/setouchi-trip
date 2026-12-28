@@ -1,0 +1,102 @@
+/* ============================================================
+   style.css — 瀬戸内ドライブ旅のしおり
+   色はこの :root だけで変えられます（前が昼、後ろがダーク）
+   ============================================================ */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fbfaf7,#0c1d24); --card:light-dark(#fff,#142a33);
+  --ink:light-dark(#17303a,#e9f1f2); --sub:light-dark(#50656d,#a9bcc2);
+  --line:light-dark(#d9dfdd,#2b444e); --sea:light-dark(#0f4c5c,#8fd0dc);
+  --orange:light-dark(#b04a0c,#ffae75); --orange-bg:light-dark(#fdeadb,#3d2616);
+  --aqua:light-dark(#0b6b7c,#7fd9e6);   --aqua-bg:light-dark(#d9f1f3,#12383f);
+  --green:light-dark(#2f6a35,#9ad79d);  --green-bg:light-dark(#e1f0dc,#1d3a22);
+  --stop:light-dark(#a8202c,#ff9d9d);   --stop-bg:light-dark(#fbe3e3,#451d22);
+  --warn:light-dark(#7a5200,#ffd37a);   --warn-bg:light-dark(#fff1cc,#3d3012);
+}
+:root[data-theme=light]{color-scheme:light} :root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));overflow-x:clip;overflow-wrap:anywhere}
+h1,h2,h3,p,ul{margin:0} h1,h2,h3{line-height:1.35;text-wrap:balance}
+h2{font-size:21px} h3{font-size:18px}
+button,select{font:inherit;color:inherit} button{cursor:pointer}
+a{color:var(--sea)}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.wrap>*+*{margin-top:16px}
+.sub{color:var(--sub);font-size:14px}
+.orange{--c:var(--orange);--cb:var(--orange-bg)} .aqua{--c:var(--aqua);--cb:var(--aqua-bg)} .green{--c:var(--green);--cb:var(--green-bg)}
+
+/* 表紙の絵 */
+.hero{position:relative;color:#fff;background:#0f4c5c}
+.hero svg{display:block;width:100%;height:clamp(300px,78vw,400px)}
+.hero div{position:absolute;inset:calc(env(safe-area-inset-top,0px) + 22px) 0 auto;max-width:720px;margin:0 auto;padding:0 16px;color:#123b47}
+.hero h1{font-size:clamp(27px,7.600vw,40px);font-weight:800}
+.hero p{font-weight:600;font-size:15px;margin-top:6px}
+
+/* カード・ボタン */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card>*+*{margin-top:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.btn.main{background:light-dark(#0f4c5c,#8fd0dc);color:light-dark(#fff,#0c1d24);border-color:transparent}
+.btn.danger{background:var(--stop-bg);color:var(--stop);border-color:var(--stop)}
+.btn:active{opacity:.7}
+.tag{display:inline-block;font-size:13px;font-weight:700;line-height:1.5;padding:2px 9px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);white-space:nowrap}
+.tag.候補{border-style:dashed;border-color:var(--ink)} .tag.任意{border-style:dotted;border-color:var(--sub)}
+.tag.要確認{background:var(--warn-bg);color:var(--warn);border-color:currentColor}
+.tag.運休{background:var(--stop-bg);color:var(--stop);border-color:currentColor}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:9px 12px;font-size:15px;font-weight:600}
+.note.stop{background:var(--stop-bg);color:var(--stop)}
+details{border-top:1px solid var(--line);padding-top:4px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--sea);list-style:none}
+summary::-webkit-details-marker{display:none} summary::after{content:"＋";margin-left:auto} [open]>summary::after{content:"−"}
+details ul,.facts{padding-left:1.200em} details li+li{margin-top:6px}
+
+/* ホーム */
+.next{border:2px solid var(--c,var(--sea))}
+.big{font-size:34px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.alert{display:block;width:100%;text-align:left;border:0;border-radius:12px;padding:12px 14px;background:var(--warn-bg);color:var(--warn)}
+.alert.stop{background:var(--stop-bg);color:var(--stop)} .alert b{display:block;font-size:16px} .alert span{font-size:14px}
+.alert+.alert{margin-top:8px}
+.dayrow{display:grid;grid-template-columns:64px 1fr;gap:12px;width:100%;text-align:left;border:0;background:none;padding:10px 0;min-height:56px;align-items:center;border-top:1px solid var(--line)}
+.dayrow i{font-style:normal;font-weight:800;text-align:center;background:var(--cb);color:var(--c);border-radius:8px;padding:6px 0;font-size:14px;line-height:1.35}
+
+/* 旅程 */
+.days,.filter{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.days{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;max-width:720px;margin:0 auto}
+.days button,.filter button{min-height:52px;border-radius:10px;border:2px solid var(--c,var(--line));background:var(--card);color:var(--c,var(--ink));font-weight:800;font-size:15px;line-height:1.25;padding:4px 2px}
+.days small{display:block;font-size:13px;font-weight:600}
+.days [aria-pressed=true],.filter [aria-pressed=true]{background:var(--c,var(--sea));color:var(--bg);border-color:transparent}
+.filter button{min-height:44px;border-width:1px;font-size:14px}
+.dayhead{background:var(--cb);color:var(--c);border-radius:14px;padding:14px 16px} .dayhead p{margin-top:6px;font-size:15px;color:var(--ink)}
+.line{list-style:none;padding:0}
+.line>li{position:relative;padding:0 0 18px 26px}
+.line>li::before{content:"";position:absolute;left:5px;top:16px;bottom:-8px;width:3px;background:var(--c);opacity:.35}
+.line>li:last-child::before{display:none}
+.line>li::after{content:"";position:absolute;left:0;top:9px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--c)}
+.line>li.done::after{background:var(--c)}
+.when{display:flex;align-items:center;gap:10px;flex-wrap:wrap} .when b{font-size:22px;color:var(--c);font-variant-numeric:tabular-nums}
+.done .card{opacity:.72}
+.pick{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:56px;cursor:pointer}
+.pick+.pick{margin-top:8px} .pick:has(:checked){border:2px solid var(--c,var(--sea));padding:11px;background:var(--cb)}
+.pick input,.checks input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:light-dark(#0b6b7c,#7fd9e6)}
+.pick b{display:block} .pick span span{font-size:14px;color:var(--sub);display:block}
+
+/* 宿泊・確認 */
+dl{margin:0;display:grid;grid-template-columns:7em 1fr;gap:8px 12px} dt{color:var(--sub);font-size:14px} dd{margin:0;font-weight:600}
+select{min-height:46px;width:100%;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:16px}
+.checks{list-style:none;padding:0} .checks li{border-top:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.checks label{display:flex;gap:12px;flex:1;padding:12px 0;min-height:50px;cursor:pointer} .checks :checked+span{color:var(--sub);text-decoration:line-through}
+.checks .btn{min-height:44px;padding:4px 12px;font-size:14px}
+
+/* 下のボタン */
+.tabbar{position:fixed;inset:auto 0 0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+.tabbar button{border:0;background:none;min-height:54px;font-size:13px;font-weight:700;color:var(--sub);display:grid;justify-items:center;align-content:center;gap:1px}
+.tabbar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar [aria-current=page]{color:var(--sea);background:var(--aqua-bg);border-radius:10px}
+.offline{position:sticky;top:0;z-index:9;background:var(--warn-bg);color:var(--warn);padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 8px;font-size:14px;font-weight:700}
+dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);padding:20px;max-width:min(90vw,400px)} dialog>*+*{margin-top:12px} dialog::backdrop{background:rgb(0 0 0/.5)}
+@media print{.tabbar,.btns,.days{display:none}}
