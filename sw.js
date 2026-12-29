@@ -1,8 +1,8 @@
 /* sw.js — 圏外でも開けるようにする部分
    ファイルを直したら CACHE_NAME の数字を1つ上げてください（v1 → v2） */
 const PREFIX = 'setouchi-trip-';
-const CACHE_NAME = PREFIX + 'v1';
-const ASSETS = ['./', './index.html', './style.css', './data.js', './app.js', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE_NAME = PREFIX + 'v2';
+const ASSETS = ['./', './index.html', './style.css', './data.js', './maps.js', './scenes.js', './app.js', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS))); self.skipWaiting(); });
 // 自分の古い保存だけを消す（同じアドレスにある他のアプリの保存は消さない）
 self.addEventListener('activate', e => {

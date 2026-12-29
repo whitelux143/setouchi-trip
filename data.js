@@ -42,16 +42,18 @@ const ALERTS = [
 
 /* ---- 日別の旅程 ----
    type … 予定 / 候補 / 任意 / 要確認 / 運休
+   img … イメージ図の名前（scenes.js） / catchup … 遅れたときの戻し方
    from・to … Googleマップの経路（出発地と目的地） mode … driving または walking
    park … 駐車場として案内するスポットのid
    note … 時間などが厳しいときの短い注意
    choose … 'udon'（1店を選ぶ） / 'islands'（立ち寄り先を選ぶ）            */
 const DAYS = [
-  { n: 1, date: '2027-01-25', md: '1/25', wd: '月', color: 'orange',
+  { catchup: '平和記念公園の滞在を短くすると戻せます。夕食の時間が決まっていれば、ホテルへ早めに連絡を。',
+    n: 1, date: '2027-01-25', md: '1/25', wd: '月', color: 'orange',
     title: '岐阜 → 広島平和記念公園 → 宮島口', hotel: 'wakura',
     feasibility: '移動だけで半日以上かかる日です。到着が遅れたら公園の滞在を短くします。',
     items: [
-      { id: 'd1a', time: '07:00', type: '予定', title: '岐阜市を出発', move: '車 約6時間半〜7時間（休憩込み・仮）',
+      { id: 'd1a', img: 'drive', time: '07:00', type: '予定', title: '岐阜市を出発', move: '車 約6時間半〜7時間（休憩込み・仮）',
         text: '名神高速・山陽自動車道などで広島へ。途中のSA・PAで休憩します。',
         from: '岐阜市', to: '広島平和記念公園', mode: 'driving' },
       { id: 'd1b', time: '14:00', type: '要確認', title: '広島平和記念公園', stay: '滞在 約2時間', spot: 'peace', park: 'peacePark',
@@ -65,11 +67,12 @@ const DAYS = [
     ],
     alts: [] },
 
-  { n: 2, date: '2027-01-26', md: '1/26', wd: '火', color: 'orange',
+  { catchup: '島内散策の時間で調整できます。帰りのフェリーと送迎の時刻を先に確認。',
+    n: 2, date: '2027-01-26', md: '1/26', wd: '火', color: 'orange',
     title: '厳島神社・宮島を満喫', hotel: 'wakura',
     feasibility: 'ホテルから神社まで、徒歩・待ち時間・フェリーで40〜50分ほどかかる見込み（概算）。9:30着は厳しめです。',
     items: [
-      { id: 'd2a', time: '09:00', type: '要確認', title: '宮島へ出発', move: '徒歩または送迎バス＋フェリー約10分',
+      { id: 'd2a', img: 'ferry', time: '09:00', type: '要確認', title: '宮島へ出発', move: '徒歩または送迎バス＋フェリー約10分',
         text: '車はホテルに置いていきます。JR宮島口駅までは徒歩約12分、無料の送迎バスで約5分です。',
         note: '連泊中の日中駐車、送迎とフェリーの時刻を確認。', park: 'wakuraPark',
         from: 'グランヴィリオホテル宮島 和蔵', to: '宮島口桟橋', mode: 'walking' },
@@ -85,11 +88,12 @@ const DAYS = [
     ],
     alts: ['出発を8:30に早めると、9:30頃の神社到着に近づきます。', '13:00以降は島内散策とカフェにあて、早めにホテルへ戻って温泉を長く楽しむ。'] },
 
-  { n: 3, date: '2027-01-27', md: '1/27', wd: '水', color: 'aqua',
+  { catchup: '島の立ち寄りを1か所減らすのが一番効きます。hakuroへは23時までの到着が必要です。',
+    n: 3, date: '2027-01-27', md: '1/27', wd: '水', color: 'aqua',
     title: 'しまなみ海道 → 道後温泉', hotel: 'hakuro',
     feasibility: '運転だけで約4時間（概算）。3か所すべて回ると16時に着かない見込みです。1〜2か所にしぼります。',
     items: [
-      { id: 'd3a', time: '09:00', type: '予定', title: 'ホテルを出発', move: '車 約2時間で生口島（概算）',
+      { id: 'd3a', img: 'bridge', time: '09:00', type: '予定', title: 'ホテルを出発', move: '車 約2時間で生口島（概算）',
         text: '山陽自動車道で尾道方面へ。しまなみ海道で四国に渡ります。',
         from: 'グランヴィリオホテル宮島 和蔵', to: '生口島 瀬戸田', mode: 'driving' },
       { id: 'd3b', time: '11:00', timeLabel: '11:00頃〜', type: '候補', title: '島々で寄り道・ランチ', choose: 'islands',
@@ -104,7 +108,8 @@ const DAYS = [
     ],
     alts: ['立ち寄りを1か所＋ランチにして、15時台の到着を目指す。', '亀老山は天候が良いときだけ寄る。'] },
 
-  { n: 4, date: '2027-01-28', md: '1/28', wd: '木', color: 'green',
+  { catchup: 'ドラクエをメインクエストだけにすると、出発を早められます。帰りの運転で取り戻そうとしないでください。',
+    n: 4, date: '2027-01-28', md: '1/28', wd: '木', color: 'green',
     title: '讃岐うどん → 淡路島 → 岐阜', hotel: null,
     feasibility: '運転が合計6時間半〜7時間（概算）と最も長い日です。休憩が削られやすく、帰着は21時より遅れる可能性があります。',
     items: [
@@ -113,16 +118,16 @@ const DAYS = [
         from: '道後hakuro', to: '@udon', mode: 'driving' },
       { id: 'd4b', time: '10:45', type: '候補', title: '讃岐うどん', choose: 'udon',
         text: '3つの候補から1店を選びます。選んだ店がこの旅程と経路に反映されます。' },
-      { id: 'd4c', time: '12:00', type: '予定', title: '香川を出発', move: '車 約1時間半（選ぶ店で変動）',
+      { id: 'd4c', img: 'naruto', time: '12:00', type: '予定', title: '香川を出発', move: '車 約1時間半（選ぶ店で変動）',
         text: '大鳴門橋を渡って淡路島へ。高松市内の店からは1時間半を超えることがあります。',
         from: '@udon', to: '兵庫県立淡路島公園 F駐車場', mode: 'driving' },
       { id: 'd4d', time: '13:30', type: '要確認', title: 'ニジゲンノモリ', stay: 'ドラゴンクエスト アイランド', spot: 'dq', park: 'dqPark',
         text: 'メインクエストは約2時間〜2時間半、サブクエストを含むと約3時間〜3時間半の仮目安。余裕があればルイーダの酒場やグッズ売場へ。',
         note: 'サブクエストまで遊ぶと、17:30出発に余裕がありません。' },
-      { id: 'd4e', time: '17:30', type: '予定', title: '淡路島を出発', move: '車 約3時間半（休憩込み・仮）',
+      { id: 'd4e', img: 'akashi', time: '17:30', type: '予定', title: '淡路島を出発', move: '車 約3時間半（休憩込み・仮）',
         text: '明石海峡大橋を渡って岐阜へ。阪神間は夕方の時間帯と重なります。',
         from: '兵庫県立淡路島公園 F駐車場', to: '岐阜市', mode: 'driving' },
-      { id: 'd4f', time: '21:00', timeLabel: '21:00頃', type: '予定', title: '岐阜市に帰着目標', stay: '無理をしない',
+      { id: 'd4f', img: 'home', time: '21:00', timeLabel: '21:00頃', type: '予定', title: '岐阜市に帰着目標', stay: '無理をしない',
         text: '遅れても急がず、眠くなったら休憩します。' }
     ],
     alts: ['ドラゴンクエスト アイランドはメインクエストだけにして、16:30頃に出発する。', 'うどんを津田の松原SAで済ませ、高松市内への寄り道をなくす。', '休業や悪天候なら淡路島では休憩だけにして、早めに帰る。'] }
@@ -149,39 +154,39 @@ const UDON = [
    site … 確認できた公式サイトだけを書く。無ければ書かない（検索ボタンになります）
    ok   … 確認できたこと [文, 参照元] ／ todo … まだ確認できていないこと        */
 const SPOTS = {
-  peace: { name: '広島平和記念公園', kind: '観光', day: 1, map: '広島平和記念公園', find: '広島平和記念資料館 開館時間 公式', park: 'peacePark',
+  peace: { img: 'dome', name: '広島平和記念公園', kind: '観光', day: 1, map: '広島平和記念公園', find: '広島平和記念資料館 開館時間 公式', park: 'peacePark',
     ok: [], todo: ['資料館の開館時間・最終入館・入館方法', '1月25日の開館は未確認'] },
   peacePark: { name: '平和記念公園 周辺の駐車場', kind: '駐車場', day: 1, map: '平和記念公園 広島 駐車場', search: true,
     ok: [], todo: ['利用する駐車場は未定。地図で周辺を検索します'] },
-  wakura: { name: 'グランヴィリオホテル宮島 和蔵', kind: '宿泊', day: 1, map: 'グランヴィリオホテル宮島 和蔵', site: 'https://www.grandvrio-hotelresort.com/miyajima/access/', park: 'wakuraPark',
+  wakura: { img: 'onsen', name: 'グランヴィリオホテル宮島 和蔵', kind: '宿泊', day: 1, map: 'グランヴィリオホテル宮島 和蔵', site: 'https://www.grandvrio-hotelresort.com/miyajima/access/', park: 'wakuraPark',
     ok: [['JR宮島口駅から徒歩約12分', 'wakura'], ['JR宮島口駅との無料送迎バス 約5分。予約不可・先着順', 'wakura']], todo: ['1月26日の送迎時刻', '夕食の有無と時間'] },
   wakuraPark: { name: '和蔵の駐車場', kind: '駐車場', day: 1, map: 'グランヴィリオホテル宮島 和蔵', 
     ok: [['無料・先着順。普通車171台（平面53・立体118）', 'wakura']], todo: ['連泊中、宮島へ行く間も置けるか', '立体駐車場の車両サイズ制限'] },
-  itsukushima: { name: '厳島神社・表参道商店街', kind: '観光', day: 2, map: '厳島神社', find: '厳島神社 拝観時間 公式',
+  itsukushima: { img: 'torii', name: '厳島神社・表参道商店街', kind: '観光', day: 2, map: '厳島神社', find: '厳島神社 拝観時間 公式',
     ok: [], todo: ['1月26日の拝観時間', '当日の潮位'] },
-  ropeway: { name: '宮島ロープウエー', kind: '観光', day: 2, map: '宮島ロープウエー 紅葉谷駅', site: 'https://miyajima-ropeway.info/', closed: '1月26日は運休',
+  ropeway: { img: 'ropeway', name: '宮島ロープウエー', kind: '観光', day: 2, map: '宮島ロープウエー 紅葉谷駅', site: 'https://miyajima-ropeway.info/', closed: '1月26日は運休',
     ok: [['2027年1月18日〜3月1日は定期点検で全線運休', 'ropeway']], todo: [] },
-  kosanji: { name: '耕三寺・未来心の丘', kind: '観光', day: 3, map: '耕三寺博物館', find: '耕三寺博物館 公式 営業時間 駐車場',
+  kosanji: { img: 'lemon', name: '耕三寺・未来心の丘', kind: '観光', day: 3, map: '耕三寺博物館', find: '耕三寺博物館 公式 営業時間 駐車場',
     ok: [], todo: ['1月27日の営業と受付終了時刻', '駐車場所'] },
-  oyamazumi: { name: '大山祇神社', kind: '観光', day: 3, map: '大山祇神社 大三島', find: '大山祇神社 大三島 公式 駐車場',
+  oyamazumi: { img: 'shrine', name: '大山祇神社', kind: '観光', day: 3, map: '大山祇神社 大三島', find: '大山祇神社 大三島 公式 駐車場',
     ok: [], todo: ['拝観時間と駐車場所'] },
-  tatara: { name: '道の駅 多々羅しまなみ公園', kind: '食事', day: 3, map: '道の駅 多々羅しまなみ公園', find: '道の駅 多々羅しまなみ公園 公式 営業時間',
+  tatara: { img: 'bridge', name: '道の駅 多々羅しまなみ公園', kind: '食事', day: 3, map: '道の駅 多々羅しまなみ公園', find: '道の駅 多々羅しまなみ公園 公式 営業時間',
     ok: [], todo: ['1月27日のレストラン営業'] },
-  kirosan: { name: '亀老山展望公園', kind: '観光', day: 3, map: '亀老山展望公園', find: '亀老山展望公園 公式 駐車場',
+  kirosan: { img: 'deck', name: '亀老山展望公園', kind: '観光', day: 3, map: '亀老山展望公園', find: '亀老山展望公園 公式 駐車場',
     ok: [], todo: ['冬の道路状況と駐車場所'] },
-  hakuro: { name: '道後hakuro', kind: '宿泊', day: 3, map: '道後hakuro 松山市道後鷺谷町3-1', site: 'https://www.dogohakuro.jp/', park: 'hakuroPark',
+  hakuro: { img: 'inn', name: '道後hakuro', kind: '宿泊', day: 3, map: '道後hakuro 松山市道後鷺谷町3-1', site: 'https://www.dogohakuro.jp/', park: 'hakuroPark',
     ok: [['松山市道後鷺谷町3-1', 'hakuro'], ['チェックイン15時〜。23時までに来館', 'hakuro']], todo: ['予約内容'] },
   hakuroPark: { name: '道後hakuroの駐車場', kind: '駐車場', day: 3, map: '道後hakuro 松山市道後鷺谷町3-1',
     ok: [['1泊700円（税別）・平面 約40台・予約不可の先着順', 'hakuro'], ['車長5m・車幅1.7m・車高2m以下', 'hakuro'], ['満車なら近隣コインパーキング（全額自己負担）', 'hakuro']], todo: ['自分の車が車幅1.7m以下か'] },
-  dogo: { name: '道後温泉本館・ハイカラ通り', kind: '観光', day: 3, map: '道後温泉本館', find: '道後温泉本館 公式 営業時間',
+  dogo: { img: 'dogo', name: '道後温泉本館・ハイカラ通り', kind: '観光', day: 3, map: '道後温泉本館', find: '道後温泉本館 公式 営業時間',
     ok: [], todo: ['1月27日の営業時間・受付方法・料金'] },
-  baka: { name: '手打十段 うどんバカ一代', kind: '食事', day: 4, map: '手打十段 うどんバカ一代', find: '手打十段 うどんバカ一代 公式 営業時間',
+  baka: { img: 'udon', name: '手打十段 うどんバカ一代', kind: '食事', day: 4, map: '手打十段 うどんバカ一代', find: '手打十段 うどんバカ一代 公式 営業時間',
     ok: [['掲載情報では6:00〜18:00、休みは元日、駐車場45台', 'baka']], todo: ['1月28日（木）の営業は未確認', '支払い方法'] },
-  yamada: { name: 'うどん本陣 山田家 本店', kind: '食事', day: 4, map: 'うどん本陣 山田家 讃岐本店', site: 'https://yamada-ya.com/honten.html',
+  yamada: { img: 'yashiki', name: 'うどん本陣 山田家 本店', kind: '食事', day: 4, map: 'うどん本陣 山田家 讃岐本店', site: 'https://yamada-ya.com/honten.html',
     ok: [], todo: ['1月28日（木）の営業・開店時刻', '駐車場・支払い方法'] },
-  tsuda: { name: '津田の松原SA（上り）', kind: '食事', day: 4, map: '津田の松原サービスエリア 上り', find: '津田の松原サービスエリア 上り 営業時間 NEXCO西日本',
+  tsuda: { img: 'matsu', name: '津田の松原SA（上り）', kind: '食事', day: 4, map: '津田の松原サービスエリア 上り', find: '津田の松原サービスエリア 上り 営業時間 NEXCO西日本',
     ok: [], todo: ['1月28日（木）の店舗営業'] },
-  dq: { name: 'ニジゲンノモリ ドラゴンクエスト アイランド', kind: '観光', day: 4, map: 'ニジゲンノモリ', site: 'https://nijigennomori.com/dragonquestisland/', park: 'dqPark',
+  dq: { img: 'castle', name: 'ニジゲンノモリ ドラゴンクエスト アイランド', kind: '観光', day: 4, map: 'ニジゲンノモリ', site: 'https://nijigennomori.com/dragonquestisland/', park: 'dqPark',
     ok: [['冬季休業は2027年2月1日〜5日。1月28日は期間外', 'dqRest'], ['通常は10時開始・最終入場18時。サブクエストは最終入場の30分前まで', 'dqPrice'], ['大人料金はライト3,400〜4,500円、ゴールド（サブクエスト付き）5,400〜6,500円。時期で変動', 'dqPrice'], ['メインクエストだけで約2時間半という公式ブログの案内あり', 'dqTime']],
     todo: ['1月28日の営業は未確認（公式の当日案内で確認）', '当日のチケット価格と購入方法'] },
   dqPark: { name: '淡路島公園 F駐車場', kind: '駐車場', day: 4, map: '兵庫県立淡路島公園 F駐車場',
